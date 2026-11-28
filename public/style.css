@@ -18,7 +18,7 @@ aside {
   justify-content: space-between;
   gap: 32px;
   padding: 48px;
-  background: #0f766e; /* teal, was #0f766e */
+  background: #01a1a6; /* teal, was #01a1a6 */
   color: #f4f1e8;
 }
 .brand {
@@ -29,9 +29,9 @@ aside {
   font-weight: 700;
 }
 h2 {
-  font-family: Georgia, serif;
+  font-family: "Playfair Display", serif;
   font-weight: 400;
-  font-size: 2.2rem;
+  font-size: 2rem;
   line-height: 1.25;
   margin-bottom: 16px;
 }
@@ -55,7 +55,7 @@ form {
   flex-direction: column;
 }
 h1 {
-  font-family: Georgia, serif;
+  font-family: "Playfair Display", serif;
   font-weight: 400;
   font-size: 2rem;
 }
@@ -83,7 +83,7 @@ input {
 }
 input:focus {
   outline: 0;
-  border-bottom-color: #0f766e;
+  border-bottom-color: #01a1a6;
 }
 
 .actions {
@@ -95,7 +95,7 @@ input:focus {
 button,
 .cancel {
   padding: 11px 28px;
-  border: 2px solid #0f766e;
+  border: 2px solid #01a1a6;
   border-radius: 999px;
   font: inherit;
   font-weight: 600;
@@ -103,11 +103,11 @@ button,
   text-decoration: none;
 }
 button {
-  background: #0f766e;
+  background: #01a1a6;
   color: #fff;
 }
 .cancel {
-  color: #0f766e;
+  color: #01a1a6;
 }
 button:focus-visible,
 .cancel:focus-visible {

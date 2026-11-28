@@ -4,7 +4,13 @@ import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import Database from "better-sqlite3";
 import bcrypt from "bcryptjs";
 
-const { PORT = 4000, DB_PATH, CLIENT_ID, CLIENT_SECRET, REDIRECT_URI } = process.env;
+const {
+  PORT = 4000,
+  DB_PATH,
+  CLIENT_ID,
+  CLIENT_SECRET,
+  REDIRECT_URI,
+} = process.env;
 for (const key of ["DB_PATH", "CLIENT_ID", "CLIENT_SECRET", "REDIRECT_URI"]) {
   if (!process.env[key]) throw new Error(`Missing env ${key}`);
 }
@@ -16,8 +22,32 @@ const findUser = db.prepare(
     WHERE u.email = ?`,
 );
 
-const page = readFileSync(new URL("./public/login.html", import.meta.url), "utf8");
+const page = readFileSync(
+  new URL("./public/login.html", import.meta.url),
+  "utf8",
+);
 const css = readFileSync(new URL("./public/style.css", import.meta.url));
+const appleTouchIcon = readFileSync(
+  new URL("./public/apple-touch-icon.png", import.meta.url),
+);
+const faviconIco = readFileSync(
+  new URL("./public/favicon.ico", import.meta.url),
+);
+const faviconSvg = readFileSync(
+  new URL("./public/favicon.svg", import.meta.url),
+);
+const favicon96 = readFileSync(
+  new URL("./public/favicon-96x96.png", import.meta.url),
+);
+const webManifest = readFileSync(
+  new URL("./public/site.webmanifest", import.meta.url),
+);
+const manifest192 = readFileSync(
+  new URL("./public/web-app-manifest-192x192.png", import.meta.url),
+);
+const manifest512 = readFileSync(
+  new URL("./public/web-app-manifest-512x512.png", import.meta.url),
+);
 
 // one-time authorization codes: code -> { user, expires }
 const codes = new Map();
@@ -59,7 +89,9 @@ function renderLogin(res, params, { error = "", email = "" } = {}) {
     email,
     error,
   };
-  const html = page.replace(/\{\{(\w+)\}\}/g, (_, k) => escapeHtml(values[k] ?? ""));
+  const html = page.replace(/\{\{(\w+)\}\}/g, (_, k) =>
+    escapeHtml(values[k] ?? ""),
+  );
   send(res, error ? 401 : 200, html, "text/html; charset=utf-8");
 }
 
@@ -79,9 +111,31 @@ createServer(async (req, res) => {
 
     if (route === "GET /style.css") return send(res, 200, css, "text/css");
 
+    if (route === "GET /apple-touch-icon.png")
+      return send(res, 200, appleTouchIcon, "image/png");
+
+    if (route === "GET /favicon.ico")
+      return send(res, 200, faviconIco, "image/x-icon");
+
+    if (route === "GET /favicon.svg")
+      return send(res, 200, faviconSvg, "image/svg+xml");
+
+    if (route === "GET /favicon-96x96.png")
+      return send(res, 200, favicon96, "image/png");
+
+    if (route === "GET /site.webmanifest")
+      return send(res, 200, webManifest, "application/manifest+json");
+
+    if (route === "GET /web-app-manifest-192x192.png")
+      return send(res, 200, manifest192, "image/png");
+
+    if (route === "GET /web-app-manifest-512x512.png")
+      return send(res, 200, manifest512, "image/png");
+
     // 1. show login page
     if (route === "GET /authorize") {
-      if (!validRequest(url.searchParams)) return send(res, 400, "Invalid SSO request");
+      if (!validRequest(url.searchParams))
+        return send(res, 400, "Invalid SSO request");
       return renderLogin(res, url.searchParams);
     }
 
@@ -93,8 +147,15 @@ createServer(async (req, res) => {
       const email = (form.get("email") ?? "").trim();
       const password = form.get("password") ?? "";
       const row = findUser.get(email);
-      if (!password || !row?.password || !(await bcrypt.compare(password, row.password))) {
-        return renderLogin(res, form, { error: "Invalid email or password.", email });
+      if (
+        !password ||
+        !row?.password ||
+        !(await bcrypt.compare(password, row.password))
+      ) {
+        return renderLogin(res, form, {
+          error: "Invalid email or password.",
+          email,
+        });
       }
 
       const { password: _, ...user } = row;
