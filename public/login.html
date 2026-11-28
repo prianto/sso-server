@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Single Identity - Sign in</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <p class="brand">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-shield-check preview-icon"
+        >
+          <path
+            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+          />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span> Single Identity </span>
+      </p>
+      <div class="pitch">
+        <h2>One account for your company applications.</h2>
+        <p>You will return to the application after signing in.</p>
+      </div>
+      <p class="owner">PT. Sigma Cipta Utama<br />PT. Daun Biru Engineering</p>
+    </aside>
+
+    <main>
+      <form method="post" action="/authorize">
+        <h1>Sign in</h1>
+        <p class="lead">Requested by <strong>VTFMS</strong></p>
+
+        <input type="hidden" name="client_id" value="{{client_id}}" />
+        <input type="hidden" name="redirect_uri" value="{{redirect_uri}}" />
+        <input type="hidden" name="state" value="{{state}}" />
+
+        <p class="error" role="alert">{{error}}</p>
+
+        <label for="email">Work email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          value="{{email}}"
+          autocomplete="username"
+          required
+          autofocus
+        />
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+
+        <div class="actions">
+          <a class="cancel" href="{{cancel_url}}">Cancel</a>
+          <button type="submit">Sign in</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

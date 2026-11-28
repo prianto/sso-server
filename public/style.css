@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 3fr; /* was 2fr 3fr */
+  background: #faf7f0;
+  color: #1c2b24;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px;
+  background: #0f766e; /* teal, was #0f766e */
+  color: #f4f1e8;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.pitch p,
+.owner {
+  color: #ccfbf1; /* lighter, so it stays readable on teal */
+}
+.owner {
+  font-size: 0.85rem;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+}
+form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 2rem;
+}
+.lead {
+  color: #5c6b64;
+  margin: 4px 0 16px;
+}
+label {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c6b64;
+}
+input {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid #c9c2b0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+input:focus {
+  outline: 0;
+  border-bottom-color: #0f766e;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+button,
+.cancel {
+  padding: 11px 28px;
+  border: 2px solid #0f766e;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  background: #0f766e;
+  color: #fff;
+}
+.cancel {
+  color: #0f766e;
+}
+button:focus-visible,
+.cancel:focus-visible {
+  outline: 3px solid #e8b04b;
+  outline-offset: 2px;
+}
+
+.error {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 4px solid #b3261e;
+  background: #fbeae8;
+  color: #8c1d18;
+  font-size: 0.9rem;
+}
+.error:empty {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  aside {
+    padding: 20px 24px;
+  }
+  .pitch,
+  .owner {
+    display: none;
+  }
+}
