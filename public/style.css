@@ -63,6 +63,11 @@ h1 {
   color: #5c6b64;
   margin: 4px 0 16px;
 }
+.lead a {
+  color: #01a1a6;
+  font-weight: bold;
+  text-decoration: none;
+}
 label {
   margin-top: 20px;
   font-size: 0.75rem;
