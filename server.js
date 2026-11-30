@@ -5,7 +5,7 @@ import Database from "better-sqlite3";
 import bcrypt from "bcryptjs";
 
 const {
-  PORT = 4000,
+  PORT = 5500,
   DB_PATH,
   CLIENT_ID,
   CLIENT_SECRET,

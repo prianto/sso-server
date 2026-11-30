@@ -17,7 +17,7 @@ It is not a standard OAuth 2.0 / OpenID Connect provider.
 
 ## Configuration (`.env`)
 
-    PORT=4000
+    PORT=5500
     DB_PATH=D:/app/fms/.data/fms.sqlite
     CLIENT_ID=fms
     CLIENT_SECRET=your-random-secret
@@ -31,7 +31,7 @@ Use forward slashes in `DB_PATH` on Windows. Generate a secret with:
 
 The app's `.env`:
 
-    NUXT_SSO_URL=http://localhost:4000
+    NUXT_SSO_URL=http://localhost:5500
     NUXT_SSO_CLIENT_ID=fms
     NUXT_SSO_CLIENT_SECRET=your-random-secret
     NUXT_SSO_REDIRECT_URI=http://localhost:3123/sso-callback
