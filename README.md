@@ -40,6 +40,12 @@ The app's `.env`:
 - Declare `ssoUrl`, `ssoClientId`, `ssoClientSecret` and `ssoRedirectUri` in `runtimeConfig` (not in `public`).
 - The auth middleware must allow `/sso-callback` without login.
 
+## Re/Start
+
+    pm2 start ecosystem.config.cjs
+    pm2 restart ecosystem.config.cjs --update-env
+    pm2 restart sso --update-env
+
 ## Flow
 
 1. The app's `/api/auth/sso/start` sets a `state` cookie and redirects to `/authorize`.
