@@ -1,13 +1,13 @@
 # sso-server
 
-A small SSO-like login server for FMS. It reads the same SQLite database as the app (read-only) and signs users in with email and password.
+A small SSO-like login server for FMS. It reads the same MariaDB/MySQL database as the app (read-only) and signs users in with email and password.
 
 It is not a standard OAuth 2.0 / OpenID Connect provider.
 
 ## Requirements
 
 - Node.js 20.6 or later
-- The FMS SQLite database, with passwords stored as bcrypt hashes
+- MariaDB or MySQL, containing the FMS database, with passwords stored as bcrypt hashes
 
 ## Setup
 
@@ -18,12 +18,16 @@ It is not a standard OAuth 2.0 / OpenID Connect provider.
 ## Configuration (`.env`)
 
     PORT=5500
-    DB_PATH=D:/app/fms/.data/fms.sqlite
+    DB_HOST=localhost
+    DB_PORT=3306
+    DB_USER=vtfms
+    DB_PASSWORD=vtfms
+    DB_NAME=vtfms
     CLIENT_ID=fms
     CLIENT_SECRET=your-random-secret
     REDIRECT_URI=http://localhost:3123/sso-callback
 
-Use forward slashes in `DB_PATH` on Windows. Generate a secret with:
+Generate a secret with:
 
     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
@@ -80,6 +84,7 @@ Restart the server after changing any of these or `.env`.
 | Problem                       | Check                                                |
 | ----------------------------- | ---------------------------------------------------- |
 | `Missing env ...`             | `.env` exists and has every value                    |
+| `Access denied for user ...`  | `DB_USER`, `DB_PASSWORD` and their MariaDB grants    |
 | `Invalid SSO request`         | `CLIENT_ID` and `REDIRECT_URI` match the app exactly |
 | `Invalid email or password`   | The user's password is a non-empty bcrypt hash       |
 | `SSO login failed` in the app | Both secrets match, and `NUXT_SSO_URL` is reachable  |

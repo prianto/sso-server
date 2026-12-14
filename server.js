@@ -1,26 +1,52 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
-import Database from "better-sqlite3";
+import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
 
 const {
   PORT = 5500,
-  DB_PATH,
+  DB_HOST = "localhost",
+  DB_PORT = 3306,
+  DB_USER,
+  DB_PASSWORD,
+  DB_NAME,
   CLIENT_ID,
   CLIENT_SECRET,
   REDIRECT_URI,
 } = process.env;
-for (const key of ["DB_PATH", "CLIENT_ID", "CLIENT_SECRET", "REDIRECT_URI"]) {
+for (const key of [
+  "DB_USER",
+  "DB_PASSWORD",
+  "DB_NAME",
+  "CLIENT_ID",
+  "CLIENT_SECRET",
+  "REDIRECT_URI",
+]) {
   if (!process.env[key]) throw new Error(`Missing env ${key}`);
 }
 
-const db = new Database(DB_PATH, { readonly: true, fileMustExist: true });
-const findUser = db.prepare(
+const db = mysql.createPool({
+  host: DB_HOST,
+  port: Number(DB_PORT),
+  user: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME,
+  charset: "utf8mb4",
+  waitForConnections: true,
+  connectionLimit: 5,
+  connectTimeout: 10_000,
+});
+
+const FIND_USER_SQL =
   `SELECT u.id, u.name, u.email, u.role_id, u.password, r.name AS role
      FROM users u LEFT JOIN roles r ON r.id = u.role_id
-    WHERE u.email = ?`,
-);
+    WHERE u.email = ?`;
+
+async function findUser(email) {
+  const [rows] = await db.execute(FIND_USER_SQL, [email]);
+  return rows[0];
+}
 
 const page = readFileSync(
   new URL("./public/login.html", import.meta.url),
@@ -104,7 +130,7 @@ async function readForm(req) {
   return new URLSearchParams(raw);
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     const route = `${req.method} ${url.pathname}`;
@@ -146,7 +172,7 @@ createServer(async (req, res) => {
 
       const email = (form.get("email") ?? "").trim();
       const password = form.get("password") ?? "";
-      const row = findUser.get(email);
+      const row = await findUser(email);
       if (
         !password ||
         !row?.password ||
@@ -192,4 +218,12 @@ createServer(async (req, res) => {
     console.error(err);
     if (!res.headersSent) send(res, 500, "Server error");
   }
-}).listen(PORT, () => console.log(`SSO server on http://localhost:${PORT}`));
+});
+
+server.listen(PORT, () => console.log(`SSO server on http://localhost:${PORT}`));
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    server.close(() => db.end().finally(() => process.exit(0)));
+  });
+}
